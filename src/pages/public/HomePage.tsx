@@ -43,12 +43,11 @@ export default function HomePage() {
               </a>
             </p>
           </div>
-          <div className="ring-hero" aria-hidden="true">
-            <div className="caption">
-              <strong>Spherik</strong>
-              <span className="muted">3 bornes · prises de vue illimitées</span>
-            </div>
-          </div>
+          <img
+            className="logo-hero"
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt="La Borne à Selfie — Franck G."
+          />
         </div>
       </section>
 

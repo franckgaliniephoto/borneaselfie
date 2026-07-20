@@ -7,7 +7,7 @@ export default function PublicLayout() {
       <header className="site-header">
         <div className="container">
           <Link to="/" className="brand" aria-label="Accueil — Franck G Photographie">
-            <span className="ring-mark" aria-hidden="true" />
+            <img className="logo-mark" src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
             <span>
               <strong>La Borne à Selfie</strong>
               <small>Franck G Photographie · Tarn</small>

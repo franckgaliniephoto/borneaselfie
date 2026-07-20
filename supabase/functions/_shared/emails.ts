@@ -16,7 +16,7 @@ function layout(settings: Record<string, unknown>, title: string, inner: string)
   return `<!doctype html><html lang="fr"><body style="margin:0;background:#faf9f6;font-family:Arial,Helvetica,sans-serif;color:#171b21">
   <div style="max-width:620px;margin:0 auto;padding:24px 16px">
     <div style="text-align:center;padding:10px 0 18px">
-      <div style="display:inline-block;width:34px;height:34px;border-radius:50%;border:5px solid #1f63e8"></div>
+      <img src="https://franckgaliniephoto.github.io/borneaselfie/logo.png" width="84" height="84" alt="La Borne à Selfie" style="border-radius:50%">
       <div style="font-size:18px;font-weight:bold;margin-top:6px">${esc(company)}</div>
       <div style="font-size:12px;color:#4b5462;letter-spacing:2px;text-transform:uppercase">Borne à selfie · Tarn</div>
     </div>

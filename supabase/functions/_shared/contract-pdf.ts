@@ -1,5 +1,6 @@
 import { PDFDocument, PDFFont, PDFPage, StandardFonts, rgb } from "npm:pdf-lib@1.17.1";
 import { euros, frDate, frTime, settingNum, settingStr } from "./helpers.ts";
+import { LOGO_PNG_BASE64 } from "./logo.ts";
 
 /* Format A4, marges généreuses, polices standard Helvetica (encodage WinAnsi :
    accents français, « », € et — sont pris en charge nativement). */
@@ -134,10 +135,18 @@ export async function buildContractPdf(data: ContractData): Promise<Uint8Array> 
   const ctx: Ctx = { doc, page: undefined as unknown as PDFPage, y: 0, font, bold, pageIndex: 0, footer };
   newPage(ctx);
 
-  // ── En-tête : anneau lumineux + titre ─────────────────────────
-  const cx = A4[0] / 2;
-  ctx.page.drawCircle({ x: cx, y: ctx.y - 16, size: 17, borderWidth: 5, borderColor: IRIS });
-  ctx.y -= 44;
+  // ── En-tête : logo « La Borne à Selfie » + titre ──────────────
+  try {
+    const logoBytes = Uint8Array.from(atob(LOGO_PNG_BASE64), (c) => c.charCodeAt(0));
+    const logoImg = await doc.embedPng(logoBytes);
+    const ls = 66;
+    ctx.page.drawImage(logoImg, { x: (A4[0] - ls) / 2, y: ctx.y - ls + 8, width: ls, height: ls });
+    ctx.y -= ls + 16;
+  } catch (_e) {
+    // Repli : anneau dessiné si le logo ne peut pas être décodé.
+    ctx.page.drawCircle({ x: A4[0] / 2, y: ctx.y - 16, size: 17, borderWidth: 5, borderColor: IRIS });
+    ctx.y -= 44;
+  }
   const title = "Contrat location Borne à Selfies";
   const tw = bold.widthOfTextAtSize(title, 19);
   ctx.page.drawText(title, { x: (A4[0] - tw) / 2, y: ctx.y, size: 19, font: bold, color: INK });

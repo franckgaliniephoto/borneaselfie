@@ -49,7 +49,7 @@ export default function AdminLayout() {
     <>
       <div className="admin-bar">
         <div className="container">
-          <span className="ring-mark" style={{ width: 26, height: 26 }} aria-hidden="true" />
+          <img className="logo-mark" style={{ width: 26, height: 26 }} src={`${import.meta.env.BASE_URL}logo.png`} alt="" />
           <strong>Administration</strong>
           <nav aria-label="Navigation administration">
             {links.map((l) => (
