@@ -207,6 +207,7 @@ end;
 $$;
 -- Réservée au serveur (service_role) : jamais appelable par le public.
 revoke all on function public.next_reservation_number() from public, anon, authenticated;
+grant execute on function public.next_reservation_number() to service_role;
 
 -- ── Disponibilité publique : uniquement les jours « Complet » ───
 -- Renvoie les dates où TOUTES les bornes actives sont réservées
@@ -266,7 +267,7 @@ language sql stable security definer set search_path = public as $$
         ) && tstzrange(p_start, p_end, '[]');
 $$;
 revoke all on function public.booth_conflicts from public, anon;
-grant execute on function public.booth_conflicts to authenticated;
+grant execute on function public.booth_conflicts to authenticated, service_role;
 
 -- ── Row Level Security ──────────────────────────────────────────
 alter table public.admin_profiles enable row level security;
